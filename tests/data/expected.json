@@ -1,0 +1,147 @@
+{
+ "3dmake/hexagon.stl": {
+  "describe": [
+   "20 by 17.3 by 20 mm (width, depth, height).",
+   "One part.",
+   "Volume 5.2 cubic centimetres: at most 6.4 g solid; the slice gives the real figure.",
+   "Sits flat on the bed: 260 square mm touch it.",
+   "No overhangs steeper than 45 degrees.",
+   "The mesh is watertight, with no empty faces."
+  ],
+  "headline": "20 by 17.3 by 20 mm"
+ },
+ "3dmake/inverted_pyramid-oriented.stl": {
+  "describe": [
+   "20 by 20 by 20 mm (width, depth, height).",
+   "One part.",
+   "Volume 2.7 cubic centimetres: at most 3.3 g solid; the slice gives the real figure.",
+   "Sits flat on the bed: 400 square mm touch it.",
+   "No overhangs steeper than 45 degrees.",
+   "The mesh is watertight, with no empty faces."
+  ],
+  "headline": "20 by 20 by 20 mm"
+ },
+ "3dmake/inverted_pyramid.stl": {
+  "describe": [
+   "20 by 20 by 20 mm (width, depth, height).",
+   "One part.",
+   "Volume 2.7 cubic centimetres: at most 3.3 g solid; the slice gives the real figure.",
+   "The model would print better upside down: a 20 by 20 mm flat face on the bed and no overhangs, instead of touching the bed at a point only.",
+   "As it is, it touches the bed only at a point, about 0.3 by 0.3 mm: it needs supports (From the bed only) or it will not stick; PrusaSlicer refuses an object with nothing in its first layer.",
+   "No overhangs steeper than 45 degrees.",
+   "The mesh is watertight, with no empty faces."
+  ],
+  "headline": "20 by 20 by 20 mm"
+ },
+ "3dmake/upright_T.stl": {
+  "describe": [
+   "60 by 20 by 60 mm (width, depth, height).",
+   "One part.",
+   "Volume 40 cubic centimetres: at most 50 g solid; the slice gives the real figure.",
+   "Sits flat on the bed: 400 square mm touch it.",
+   "Overhangs steeper than 45 degrees: 9 percent of the surface, at 40 mm high; supports may help.",
+   "The model would print better on its front: a 60 by 60 mm flat face on the bed and no overhangs, instead of 9 percent overhang.",
+   "The mesh is watertight, with no empty faces."
+  ],
+  "headline": "60 by 20 by 60 mm"
+ },
+ "ours/box_with_rabbet.stl": {
+  "describe": [
+   "74 by 99 by 32 mm (width, depth, height).",
+   "One part.",
+   "Volume 34.2 cubic centimetres: at most 43 g solid; the slice gives the real figure.",
+   "Sits flat on the bed: 7326 square mm touch it.",
+   "No overhangs steeper than 45 degrees.",
+   "The mesh is watertight, with no empty faces."
+  ],
+  "headline": "74 by 99 by 32 mm"
+ },
+ "ours/card_box-127.0x95.25x32.0.stl": {
+  "describe": [
+   "135 by 103 by 39.3 mm (width, depth, height).",
+   "One part.",
+   "Volume 118 cubic centimetres: at most 147 g solid; the slice gives the real figure.",
+   "Sits flat on the bed: 13939 square mm touch it.",
+   "Overhangs steeper than 45 degrees: under 1 percent of the surface, at 37.3 mm high; supports may help.",
+   "The mesh is watertight, with no empty faces."
+  ],
+  "headline": "135 by 103 by 39.3 mm"
+ },
+ "ours/heart-30x10.stl": {
+  "describe": [
+   "51.2 by 46.8 by 10 mm (width, depth, height).",
+   "One part.",
+   "Volume 16.1 cubic centimetres: at most 20 g solid; the slice gives the real figure.",
+   "Sits flat on the bed: 1607 square mm touch it.",
+   "No overhangs steeper than 45 degrees.",
+   "The mesh is watertight, with no empty faces."
+  ],
+  "headline": "51.2 by 46.8 by 10 mm"
+ },
+ "ours/lid.stl": {
+  "describe": [
+   "74 by 99 by 4 mm (width, depth, height).",
+   "One part.",
+   "Volume 15.3 cubic centimetres: at most 19 g solid; the slice gives the real figure.",
+   "Sits flat on the bed: 7326 square mm touch it.",
+   "No overhangs steeper than 45 degrees.",
+   "The mesh is watertight, with no empty faces."
+  ],
+  "headline": "74 by 99 by 4 mm"
+ },
+ "ours/lid_with_8_sides-50.stl": {
+  "describe": [
+   "55.8 by 55.8 by 9 mm (width, depth, height).",
+   "One part.",
+   "Volume 8 cubic centimetres: at most 10 g solid; the slice gives the real figure.",
+   "Sits flat on the bed: 2217 square mm touch it.",
+   "No overhangs steeper than 45 degrees.",
+   "The mesh is watertight, with no empty faces."
+  ],
+  "headline": "55.8 by 55.8 by 9 mm"
+ },
+ "ours/maze.stl": {
+  "describe": [
+   "30 by 30 by 1.4 mm (width, depth, height).",
+   "One part.",
+   "Volume 828 cubic mm: at most 1 g solid; the slice gives the real figure.",
+   "Sits flat on the bed: 900 square mm touch it.",
+   "No overhangs steeper than 45 degrees.",
+   "The mesh is watertight, with no empty faces."
+  ],
+  "headline": "30 by 30 by 1.4 mm"
+ },
+ "ours/star-5x20x0.5.stl": {
+  "describe": [
+   "38 by 36.2 by 5 mm (width, depth, height).",
+   "One part.",
+   "Volume 2.9 cubic centimetres: at most 3.6 g solid; the slice gives the real figure.",
+   "Sits flat on the bed: 588 square mm touch it.",
+   "No overhangs steeper than 45 degrees.",
+   "The mesh is watertight, with no empty faces."
+  ],
+  "headline": "38 by 36.2 by 5 mm"
+ },
+ "ours/teardrop-40-m8.stl": {
+  "describe": [
+   "15.7 by 40 by 5 mm (width, depth, height).",
+   "One part.",
+   "Volume 1 cubic centimetres: at most 1.3 g solid; the slice gives the real figure.",
+   "Sits flat on the bed: 206 square mm touch it.",
+   "No overhangs steeper than 45 degrees.",
+   "The mesh is watertight, with no empty faces."
+  ],
+  "headline": "15.7 by 40 by 5 mm"
+ },
+ "ours/vase-tray-338.8x81.4x40.stl": {
+  "describe": [
+   "340 by 83 by 41 mm (width, depth, height).",
+   "One part.",
+   "Volume 1158 cubic centimetres: at most 1436 g solid; the slice gives the real figure.",
+   "Sits flat on the bed: 28241 square mm touch it.",
+   "No overhangs steeper than 45 degrees.",
+   "The mesh is watertight, with no empty faces."
+  ],
+  "headline": "340 by 83 by 41 mm"
+ }
+}
