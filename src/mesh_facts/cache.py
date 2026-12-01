@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Mapping, Optional, Tuple, Union
 
 
+from .checks import FlatSide
 from .facts import DEFAULT_DENSITY, MeshFacts, Note
 from .hidden import HiddenPiece
 from .inplace import FirstLayer, PrintInPlace
@@ -22,7 +23,9 @@ PathLike = Union[str, Path]
 logger = logging.getLogger(__name__)
 
 
-CACHE_VERSION = 7
+#: 8: the flattest overhang, the largest flat side, the lever rule, the
+#: file's floor and centre (2026-12-01).
+CACHE_VERSION = 8
 
 
 def scaled(facts: MeshFacts, percent: float) -> MeshFacts:
@@ -61,7 +64,11 @@ def scaled(facts: MeshFacts, percent: float) -> MeshFacts:
         hidden=[lengths(h, ("width", "depth", "height", "outer_width", "outer_depth",
                             "outer_height")) for h in facts.hidden],
         piece_notes=list(facts.piece_notes), scale=percent,
-        outline=[[round(x * s, 4), round(y * s, 4)] for x, y in facts.outline])
+        outline=[[round(x * s, 4), round(y * s, 4)] for x, y in facts.outline],
+        # The lever ratio (height over the foot's width) does not change.
+        largest_flat=(lengths(facts.largest_flat, ("width", "depth"), ("area",))
+                      if facts.largest_flat is not None else None),
+        floor_z=facts.floor_z * s, centre=[c * s for c in facts.centre])
     return out
 
 
@@ -93,6 +100,9 @@ def facts_from_dict(data: Mapping[str, object]) -> MeshFacts:
     if values.get("first_layer"):
         values["first_layer"] = _known(FirstLayer, values["first_layer"])
     values["hidden"] = [_known(HiddenPiece, h) for h in values.get("hidden") or []]
+    if values.get("largest_flat"):
+        values["largest_flat"] = _known(FlatSide, values["largest_flat"])
+        values["largest_flat"].normal = tuple(values["largest_flat"].normal)
     return MeshFacts(**values)
 
 

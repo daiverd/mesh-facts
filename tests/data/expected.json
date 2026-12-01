@@ -40,6 +40,7 @@
    "Volume 40 cubic centimetres: at most 50 g solid; the slice gives the real figure.",
    "Sits flat on the bed: 400 square mm touch it.",
    "Overhangs steeper than 45 degrees: 9 percent of the surface, at 40 mm high; supports may help.",
+   "The flattest overhang faces straight down.",
    "The model would print better on its front: a 60 by 60 mm flat face on the bed and no overhangs, instead of 9 percent overhang.",
    "The mesh is watertight, with no empty faces."
   ],
@@ -63,6 +64,7 @@
    "Volume 118 cubic centimetres: at most 147 g solid; the slice gives the real figure.",
    "Sits flat on the bed: 13939 square mm touch it.",
    "Overhangs steeper than 45 degrees: under 1 percent of the surface, at 37.3 mm high; supports may help.",
+   "The flattest overhang faces straight down.",
    "The mesh is watertight, with no empty faces."
   ],
   "headline": "135 by 103 by 39.3 mm"

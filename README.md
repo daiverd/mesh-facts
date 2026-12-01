@@ -31,13 +31,29 @@ print(mesh_facts.headline(facts, mesh_facts.fits(facts, printer)))
   or a small patch under a tall model.
 - Overhangs: how much and at what heights.
 - A clearly better way up, in words ("upside down", "on its left side").
-- Whether it fits a printer, from a plain description of the printer.
+- The flattest overhang ("faces straight down", "30 degrees from flat"),
+  and an overhang report at any slicer's support angle.
+- A tall part on a small foot (the lever rule), and a 3MF that places its
+  object above or below the bed.
+- The largest flat side, the outline from above and its area, and the gap
+  between two outlines.
+- Whether it fits a printer, from a plain description of the printer, and
+  what the printhead would hit printing objects one at a time (lid, gantry
+  rod, clearance radius).
+- Silhouettes from any side and cuts through it, in words ("one area, 20 by
+  20 mm, with one hole"), and a printable tactile plate of silhouettes.
+
+Several of these come from AccessSlice
+(github.com/Accessible3D-Edis/AccessSlice) and 3DMake
+(github.com/tdeck/3dmake), both GPL-3: their ideas and thresholds, our
+code.
 
 ## Files it reads
 
 STL (binary and ASCII), OBJ (stood upright when it was saved with Y up),
-and 3MF (every object as the file places it, Bambu Studio, OrcaSlicer and
-PrusaSlicer projects included; modifiers and support blockers left out).
+3MF (every object as the file places it, Bambu Studio, OrcaSlicer and
+PrusaSlicer projects included; modifiers and support blockers left out),
+and STEP (meshed by OpenCASCADE at the slicers' own tolerances).
 
 ## Install
 
@@ -45,16 +61,16 @@ PrusaSlicer projects included; modifiers and support blockers left out).
 pip install mesh-facts
 ```
 
-numpy is the only dependency. Python 3.10 or newer.
+numpy is the only dependency. Python 3.10 or newer. Extras:
+`mesh-facts[shapes]` (shapely) for silhouettes and cuts,
+`mesh-facts[step]` (cascadio) for STEP files, `mesh-facts[full]` for both.
 
 ## Status
 
 Early. The code comes from the fab / rusty-razor print pipeline, where it
 has been checked on hundreds of real files; it is being made into a
-library of its own. Planned: facts from AccessSlice and 3DMake (largest
-flat side, the lever rule, outlines and gaps, silhouettes), and new ones
-(thin walls, features too small to print, tipping, holes and handles,
-bridges).
+library of its own. Planned: thin walls, features too small to print,
+tipping, holes and handles, bridges.
 
 ## Licence
 

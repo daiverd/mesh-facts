@@ -9,6 +9,7 @@ from typing import List, Optional, Union
 
 import numpy as np
 
+from .checks import flattest_overhang, largest_flat_side, lever_ratio
 from .facts import Note, DEFAULT_DENSITY, DEGENERATE_AREA, FLOOR_TOLERANCE, MIN_FLAT_CONTACT, MeshFacts, _STEEP, _bands, _edge_counts
 from .grids import _Grids
 from .hidden import hidden_pieces
@@ -88,6 +89,11 @@ def measure(source: Union[Mesh, PathLike], *, name: Optional[str] = None,
         faces = np.flatnonzero(over)
         over[faces[supported_faces(faces, corners=corners, pcs=pcs,
                                    grids=grids)]] = False
+    flattest = flattest_overhang(corners, over)
+    flat = largest_flat_side(mesh, corners=corners)
+    # The lever rule, unless the first layer already says the foot is small.
+    lever = (lever_ratio(float(size[2]), contact_area)
+             if contact == "flat" and not (layer is not None and layer.kind) else None)
     gap = max(0.5, 0.02 * float(size[2]))
     bands = _bands(z_lo[over] - floor, z_hi[over] - floor, area[over], gap)
 
@@ -108,4 +114,6 @@ def measure(source: Union[Mesh, PathLike], *, name: Optional[str] = None,
         source=path, floating=floating, ways_up=better,
         piece_notes=float_notes + way_notes + pip_notes + hidden_notes + over_notes,
         print_in_place=pip, first_layer=layer, hidden=hidden,
-        outline=mesh.outline().tolist())
+        outline=mesh.outline().tolist(),
+        overhang_flattest=flattest, largest_flat=flat, lever=lever,
+        floor_z=floor, centre=((lo + hi) / 2).tolist())

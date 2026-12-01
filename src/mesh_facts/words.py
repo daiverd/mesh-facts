@@ -9,10 +9,11 @@ from pathlib import Path
 from typing import List, Optional, Sequence, Union
 
 
+from .checks import Clash, FlatSide
 from .facts import MeshFacts, Note, OVERHANG_ANGLE
 from .hidden import HiddenPiece
 from .inplace import FirstLayer, PATCH_BRIM, PrintInPlace
-from .orient import WayUp
+from .orient import WayUp, _way_words
 from .printer import Fit
 from .pieces import FloatingPiece
 
@@ -116,9 +117,19 @@ def describe(facts: MeshFacts, fit: Optional[Fit] = None) -> List[str]:
         where = ", ".join(_band(lo, hi) for lo, hi in facts.overhang_bands)
         out.append(f"Overhangs steeper than {OVERHANG_ANGLE:g} degrees: {percent} "
                    f"percent of the surface, at {where}; supports may help.")
+        if facts.overhang_flattest is not None:
+            out.append(flattest_sentence(facts.overhang_flattest))
+    if facts.lever is not None:
+        out.append(lever_sentence(facts))
     if facts.floating:
         out.append(floating_sentence(facts.floating))
+    # The largest flat side is not said here: over 483 real files it mostly
+    # contradicted the way-up check (keychains printed on edge on purpose).
+    # It answers "lay this side down" when asked (flat_side_sentence).
     out += ways
+    placed = placed_sentence(facts)
+    if placed:
+        out.append(placed)
     out += [note_sentence(note) for note in facts.piece_notes]
     out.append(mesh_sentence(facts))
     return out
@@ -293,3 +304,102 @@ def headline(facts: MeshFacts, fit: Optional[Fit] = None) -> str:
 
 #: A length in words: "12", "12.5", "0.25" (mm, unit left to the sentence).
 mm = _mm
+
+
+# --------------------------------------------------------------------------
+# After AccessSlice (2026-12-01)
+# --------------------------------------------------------------------------
+
+#: A 3MF lying further than this (mm) above or below the bed is said.
+PLACED_OFF_BED = 0.5
+
+
+def flattest_sentence(degrees: float) -> str:
+    """The flattest overhang: "The flattest overhang faces straight down."."""
+    if degrees < 1.0:
+        return "The flattest overhang faces straight down."
+    return f"The flattest overhang is {degrees:.0f} degrees from flat."
+
+
+def lever_sentence(facts: MeshFacts) -> str:
+    """A tall part on a small foot (AccessSlice's lever rule)."""
+    return (f"Tall for its foot: {_mm(facts.height)} mm high on "
+            f"{_mm(facts.contact_area)} square mm, about {facts.lever:.0f} times "
+            "taller than the foot is wide, so it can sway and snap off as the "
+            "nozzle passes. A brim helps, and so does printing it slower.")
+
+
+def flat_side_sentence(flat: FlatSide) -> str:
+    """The largest flat side, and how the model would lie on it."""
+    import numpy as np
+    way = _way_words(np.asarray(flat.normal, dtype=float))
+    return (f"Its largest flat side, {_mm(flat.width)} by {_mm(flat.depth)} mm, "
+            f"would lie on the bed {way}.")
+
+
+def placed_sentence(facts: MeshFacts) -> Optional[str]:
+    """A 3MF that places its objects above or below the bed (a project
+    edited elsewhere). Only for 3MF files: an STL or OBJ has no placing
+    the slicer keeps."""
+    source = facts.source
+    if source is None or Path(source).suffix.lower() != ".3mf":
+        return None
+    z = float(facts.floor_z)
+    if z > PLACED_OFF_BED:
+        return (f"The file places it {_mm(z)} mm above the bed; most slicers "
+                "set it down, but one that keeps the placing prints the first "
+                "layers in the air.")
+    if z < -PLACED_OFF_BED:
+        return (f"The file sinks it {_mm(-z)} mm into the bed; a slicer that "
+                "keeps the placing cuts off everything below the bed.")
+    return None
+
+
+def _names(names: Sequence[str]) -> str:
+    names = list(names)
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def clash_sentence(clash: Clash) -> str:
+    """Printing one object at a time, what the printhead would hit."""
+    limit = _mm(clash.limit)
+    if clash.kind == "lid":
+        return (f"{clash.names[0]} is {_mm(clash.heights[0])} mm tall: printing "
+                f"one object at a time allows {limit} mm, the printhead's room "
+                "under the lid. Print all objects together, layer by layer, or "
+                "lay it down.")
+    if clash.kind == "rod":
+        a, b = clash.names
+        return (f"{a} and {b} are both taller than the {limit} mm under the "
+                f"gantry rod ({_mm(clash.heights[0])} and {_mm(clash.heights[1])} "
+                "mm) and share a front-to-back band: printed one at a time, the "
+                "rod hits whichever is finished first. Move them apart front to "
+                "back, or print layer by layer.")
+    if clash.kind == "rod_last":
+        name = clash.names[0]
+        return (f"{name} is {_mm(clash.heights[0])} mm tall, more than the "
+                f"{limit} mm under the gantry rod: printed one at a time, the rod "
+                f"hits it while printing {_names(clash.others)}, unless {name} "
+                "is printed last. Move them apart front to back, print it last, "
+                "or print layer by layer.")
+    if clash.kind == "radius":
+        a, b = clash.names
+        apart = ("touch" if clash.gap < 0.5 else f"are {_mm(clash.gap)} mm apart")
+        return (f"{a} and {b} {apart}; printed one at a time they need {limit} mm, "
+                "the printhead's clearance, or it hits the finished one. Move "
+                "them apart, or print layer by layer.")
+    raise ValueError(f"no words for a {clash.kind!r} clash")
+
+
+def shape_sentence(numbers: dict, what: str) -> str:
+    """A flat shape (:func:`mesh_facts.shapes.shape_facts`) in words:
+    "Seen from the top: one area, 40 by 20 mm, 650 square mm, with 2 holes."."""
+    if not numbers["areas"]:
+        return f"{what}: nothing."
+    areas = "one area" if numbers["areas"] == 1 else f"{numbers['areas']} separate areas"
+    holes = numbers["holes"]
+    with_holes = ("" if not holes else
+                  ", with one hole" if holes == 1 else f", with {holes} holes")
+    span = "" if numbers["areas"] == 1 else " across"
+    return (f"{what}: {areas}, {_mm(numbers['width'])} by {_mm(numbers['height'])} mm"
+            f"{span}, {_mm(numbers['area'])} square mm{with_holes}.")

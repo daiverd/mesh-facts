@@ -15,6 +15,7 @@ import numpy as np
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from .checks import FlatSide
     from .hidden import HiddenPiece
     from .inplace import FirstLayer, PrintInPlace
     from .mesh import Mesh
@@ -114,6 +115,18 @@ class MeshFacts:
     #: centre (:meth:`Mesh.outline`, the convex hull of its
     #: shadow): what the packer places, turned (2026-11-05).
     outline: List[List[float]] = field(default_factory=list)
+    #: The flattest overhang, degrees from horizontal (0: faces straight
+    #: down); None without overhangs (after AccessSlice, 2026-12-01).
+    overhang_flattest: Optional[float] = None
+    #: The largest flat side (:class:`mesh_facts.checks.FlatSide`).
+    largest_flat: Optional["FlatSide"] = None
+    #: How many times taller than its foot is wide, when it breaks the
+    #: lever rule (:func:`mesh_facts.checks.lever_ratio`); else None.
+    lever: Optional[float] = None
+    #: The lowest point's height in the file (0: on the bed), and the
+    #: centre of its box, as the file places it (mm).
+    floor_z: float = 0.0
+    centre: List[float] = field(default_factory=list)
 
     @property
     def size(self) -> Tuple[float, float, float]:

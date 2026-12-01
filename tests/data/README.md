@@ -2,7 +2,8 @@
 
 - `ours/`: models made by the generators of the 3d-experiments project
   (David Sexton): RabbetBox (`box_with_rabbet`, `lid`), CardBox, Heart,
-  Star, VaseTray, MazePlate, PolyBox (`lid_with_8_sides-50`), Teardrop.
+  Star, VaseTray, MazePlate, PolyBox (`lid_with_8_sides-50`), Teardrop;
+  `box_with_hole-20x10x5.step`, a CadQuery box with a 4 mm hole (STEP).
   GPL-3.0-or-later with this library.
 - `3dmake/`: `hexagon.stl`, `inverted_pyramid.stl` (and its Tweaker-3 result
   `inverted_pyramid-oriented.stl`), `upright_T.stl` from

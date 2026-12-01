@@ -7,6 +7,7 @@ from __future__ import annotations
 import logging
 import re
 import struct
+import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 from dataclasses import dataclass, field
@@ -266,10 +267,46 @@ def read_obj(path: PathLike, up: str = "auto") -> Mesh:
     return load_obj(path, up).mesh
 
 
+#: STEP files (CAD solids, not meshes): read through cascadio.
+STEP_SUFFIXES = (".step", ".stp")
+
+#: The slicers' own STEP import tolerances (after AccessSlice): at most
+#: 0.01 mm between the mesh and the true surface, 0.5 radian between
+#: neighbouring facets.
+STEP_LINEAR = 0.01
+STEP_ANGULAR = 0.5
+
+
+def read_step(path: PathLike, *, tol_linear: float = STEP_LINEAR,
+              tol_angular: float = STEP_ANGULAR) -> Mesh:
+    """A STEP file meshed by cascadio (OpenCASCADE, the kernel the slicers
+    mesh STEP with), in the file's own units, Z up as it is. Needs the
+    ``step`` extra (``pip install mesh-facts[step]``)."""
+    try:
+        import cascadio
+    except ImportError as exc:
+        raise ImportError("reading STEP needs cascadio: "
+                          "pip install mesh-facts[step]") from exc
+    path = Path(path)
+    if not path.is_file():
+        raise FileNotFoundError(path)
+    with tempfile.TemporaryDirectory(prefix="mesh-facts-step-") as scratch:
+        obj = Path(scratch) / "model.obj"
+        cascadio.step_to_obj(str(path), str(obj), tol_linear=tol_linear,
+                             tol_angular=tol_angular, use_colors=False)
+        if not obj.is_file() or obj.stat().st_size == 0:
+            raise ValueError(f"{path}: the STEP file has no solid to mesh")
+        return read_obj(obj, "z")
+
+
 def read_mesh(path: PathLike) -> Mesh:
-    """An STL, or an OBJ stood up as :func:`load_obj` decides."""
-    if Path(path).suffix.lower() == ".obj":
+    """An STL, an OBJ stood up as :func:`load_obj` decides, or a STEP
+    (:func:`read_step`)."""
+    suffix = Path(path).suffix.lower()
+    if suffix == ".obj":
         return read_obj(path)
+    if suffix in STEP_SUFFIXES:
+        return read_step(path)
     return read_stl(path)
 
 

@@ -638,7 +638,7 @@ def test_new_facts_survive_the_cache(tmp_path):
     assert mf.describe(again) == mf.describe(first)
     # An entry written before the pieces were checked is measured again.
     data = json.loads(cache.read_text(encoding="utf-8"))
-    assert data["version"] == mf.CACHE_VERSION == 7
+    assert data["version"] == mf.CACHE_VERSION == 8
     for entry in data["facts"].values():
         for key in ("floating", "ways_up", "piece_notes"):
             del entry["facts"][key]

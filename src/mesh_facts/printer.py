@@ -30,6 +30,14 @@ class Printer:
     brim: float = 0.0
     #: How the printer is called in sentences ("sv08", "the printer").
     name: str = "the printer"
+    #: Printing one object at a time (:func:`mesh_facts.checks.one_at_a_time`):
+    #: the room under the lid, under the gantry rod, how far the rod's band
+    #: reaches front to back beyond an object, and the clearance radius
+    #: round the nozzle (mm; Orca's extruder_clearance_* settings).
+    lid_clearance: Optional[float] = None
+    rod_clearance: Optional[float] = None
+    rod_distance: Optional[float] = None
+    clearance_radius: Optional[float] = None
 
 
 @dataclass
